@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kid Progress Tracker</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Kid Progress Tracker</h1>
+        <p class="subtitle">All data is stored locally in your browser. No sign-in required.</p>
+      </header>
+
+      <section class="section" id="settingsSection">
+        <h2>Settings</h2>
+        <div class="form-grid">
+          <label for="weeklyGoalMinutesInput">Weekly goal (minutes)</label>
+          <div class="inline-form">
+            <input id="weeklyGoalMinutesInput" type="number" min="0" step="5" placeholder="e.g., 300">
+            <button id="saveSettingsButton" class="btn primary">Save</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="subjectsSection">
+        <h2>Subjects</h2>
+        <form id="addSubjectForm" class="inline-form">
+          <input id="newSubjectInput" type="text" placeholder="e.g., Math" required>
+          <button class="btn">Add Subject</button>
+        </form>
+        <ul id="subjectsList" class="pill-list"></ul>
+      </section>
+
+      <section class="section" id="recordSection">
+        <h2>Record Study Session</h2>
+        <form id="addSessionForm" class="form-grid">
+          <label for="sessionDateInput">Date</label>
+          <input id="sessionDateInput" type="date" required>
+
+          <label for="sessionSubjectSelect">Subject</label>
+          <select id="sessionSubjectSelect" required></select>
+
+          <label for="sessionTopicInput">Topic</label>
+          <input id="sessionTopicInput" type="text" placeholder="e.g., Fractions" required>
+
+          <label for="sessionMinutesInput">Minutes</label>
+          <input id="sessionMinutesInput" type="number" min="1" step="1" placeholder="e.g., 30" required>
+
+          <label for="sessionScoreInput">Score (%)</label>
+          <input id="sessionScoreInput" type="number" min="0" max="100" step="1" placeholder="Optional">
+
+          <label for="sessionStatusSelect">Status</label>
+          <select id="sessionStatusSelect">
+            <option value="Completed">Completed</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Skipped">Skipped</option>
+          </select>
+
+          <label for="sessionNotesInput">Notes</label>
+          <input id="sessionNotesInput" type="text" placeholder="Optional notes">
+
+          <div class="full-row">
+            <button class="btn primary">Add Session</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" id="weeklyProgressSection">
+        <h2>This Week</h2>
+        <div class="progress">
+          <div id="weeklyProgressBar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div id="weeklyProgressLabel" class="muted">0 / 0 minutes</div>
+      </section>
+
+      <section class="section" id="subjectsSummarySection">
+        <h2>By Subject</h2>
+        <div id="subjectCardsContainer" class="cards"></div>
+      </section>
+
+      <section class="section" id="sessionsSection">
+        <h2>Sessions</h2>
+        <div class="filters">
+          <select id="filterSubjectSelect"></select>
+          <select id="filterDateRangeSelect">
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="all" selected>All time</option>
+          </select>
+          <input id="filterSearchInput" type="search" placeholder="Search topic or notes">
+        </div>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Topic</th>
+                <th>Minutes</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section actions" id="actionsSection">
+        <button id="exportButton" class="btn">Export JSON</button>
+        <button id="importButton" class="btn">Import JSON</button>
+        <input id="importFileInput" type="file" accept="application/json,.json,.txt" style="display:none" />
+        <button id="printButton" class="btn">Print</button>
+        <button id="resetButton" class="btn danger">Reset All</button>
+      </section>
+
+      <footer class="footer">
+        <div class="muted">Tip: Set a weekly minutes goal, log sessions daily, and export periodically for backup.</div>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
